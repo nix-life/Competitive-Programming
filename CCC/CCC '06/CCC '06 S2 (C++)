@@ -1,0 +1,53 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    string s1, s2, s3;
+    getline(cin, s1);
+    getline(cin, s2);
+    getline(cin, s3);
+
+    unordered_map<char, char> dict(s1.length());
+
+    for (int i = 0; i < s1.length(); i++) {
+        dict[s2[i]] = s1[i];
+    }
+
+    if (dict.size() == 26) {
+        string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ ";
+
+        char missingCipher, missingPlain;
+
+        for (char c : chars) {
+            if (!dict.contains(c)) {
+                missingCipher = c;
+            }
+
+            bool found = false;
+            for (auto [key, value] : dict) {
+                if (value == c) {
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found) {
+                missingPlain = c;
+            }
+        }
+
+        dict[missingCipher] = missingPlain;
+    }
+
+    for (int i = 0; i < s3.length(); i++) {
+        if (!dict.contains(s3[i])) cout << '.';
+        else cout << dict[s3[i]];
+    }
+
+    cout << "\n";
+
+    return 0;
+}
