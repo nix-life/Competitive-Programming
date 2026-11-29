@@ -1,0 +1,58 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    cin >> n;
+    unordered_map<int, vector<int>> friends;
+
+    for (int i = 0; i < n; i++) {
+        int first, second;
+        cin >> first >> second;
+
+        friends[first].push_back(second);
+    }
+
+    pair<int, int> friend_pair;
+    cin >> friend_pair.first >> friend_pair.second;
+
+    while (make_pair(0, 0) != friend_pair) {
+        queue<int> q;
+        unordered_set<int> visited;
+        unordered_map<int, int> dist;
+        q.push(friend_pair.first);
+        visited.insert(friend_pair.first);
+        dist[friend_pair.first] = 0;
+        bool found = false;
+
+        while (!q.empty()) {
+            int current = q.front();
+            q.pop();
+            
+            for (int x : friends[current]) {
+                if (!visited.contains(x)) {
+                    dist[x] = dist[current] + 1;
+                    visited.insert(x);
+                    q.push(x);
+
+                    if (x == friend_pair.second) {
+                        found = true;
+                        break;
+                    }
+                }
+            }
+
+            if (found) break;
+        }
+
+        if (found) cout << "Yes " << dist[friend_pair.second] - 1 << "\n";
+        else cout << "No" << "\n";
+
+        cin >> friend_pair.first >> friend_pair.second;
+    }
+
+    return 0;
+}
